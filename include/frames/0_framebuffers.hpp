@@ -5,12 +5,13 @@
 #include "vk_context.hpp"
 #include <vector>
 #include <vulkan/vulkan_core.h>
+#include "setup/6_imageViews.hpp"
 
 class Framebuffers {
 public:
-  Framebuffers(vk_context &, const std::vector<VkImageView> &,
+  Framebuffers(vk_context &, const std::vector<ImageView> &,
                const VkRenderPass, const VkExtent2D);
-  void createFramebuffers(const std::vector<VkImageView> &, const VkRenderPass,
+  void createFramebuffers(const std::vector<ImageView> &, const VkRenderPass,
                           const VkExtent2D);
   const std::vector<VkFramebuffer> &get() const {
     return swapchainFramebuffers;

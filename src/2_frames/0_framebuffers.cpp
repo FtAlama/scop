@@ -4,11 +4,11 @@
 #include <vulkan/vulkan_core.h>
 
 void Framebuffers::createFramebuffers(
-    const std::vector<VkImageView> &swapChainImageViews,
+    const std::vector<ImageView> &swapChainImageViews,
     const VkRenderPass renderPass, const VkExtent2D swapChainExtent) {
   swapchainFramebuffers.resize(swapChainImageViews.size());
   for (size_t i = 0; i < swapChainImageViews.size(); i++) {
-    VkImageView attachments[] = {swapChainImageViews[i]};
+    VkImageView attachments[] = {swapChainImageViews[i].get()};
     VkFramebufferCreateInfo framebufferInfo{};
     framebufferInfo.sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO;
     framebufferInfo.renderPass = renderPass;
@@ -25,7 +25,7 @@ void Framebuffers::createFramebuffers(
 }
 
 Framebuffers::Framebuffers(vk_context &ctx,
-                           const std::vector<VkImageView> &swapChainImageViews,
+                           const std::vector<ImageView> &swapChainImageViews,
                            const VkRenderPass renderPass,
                            const VkExtent2D swapChainExtent)
     : ctx(ctx) {

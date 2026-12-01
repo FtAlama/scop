@@ -6,18 +6,32 @@
 #include <vector>
 #include <vulkan/vulkan_core.h>
 
+class ImageView {
+public:
+  ImageView(vk_context &);
+  void create(const VkImage, const VkFormat);
+  const VkImageView &get() const { return textureImageView; }
+	void destroy();
+  ~ImageView();
+
+private:
+  vk_context &ctx;
+  VkImageView textureImageView = VK_NULL_HANDLE;
+	bool isDestroy = false;
+};
+
 class ImageViews {
 public:
   ImageViews(vk_context &, const std::vector<VkImage> &, const VkFormat);
   void createImageViews(const std::vector<VkImage> &, const VkFormat);
   void destroyImageViews(VkDevice &);
-  std::vector<VkImageView> get() const { return swapChainImageViews; }
+  const std::vector<ImageView> &get() const { return swapChainImageViews; }
   void cleanup();
   ~ImageViews();
 
 private:
-  std::vector<VkImageView> swapChainImageViews;
   vk_context &ctx;
+  std::vector<ImageView> swapChainImageViews;
 };
 
 #endif

@@ -3,28 +3,48 @@
 #include <stdexcept>
 #include <vulkan/vulkan_core.h>
 
+ImageView::ImageView(vk_context &ctx) : ctx(ctx) {}
+
+void ImageView::create(const VkImage image, const VkFormat format) {
+	isDestroy = false;
+  VkImageViewCreateInfo viewInfo{};
+  viewInfo.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
+  viewInfo.image = image;
+  viewInfo.viewType = VK_IMAGE_VIEW_TYPE_2D;
+  viewInfo.format = format;
+  viewInfo.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+  viewInfo.subresourceRange.baseMipLevel = 0;
+  viewInfo.subresourceRange.levelCount = 1;
+  viewInfo.subresourceRange.baseArrayLayer = 0;
+  viewInfo.subresourceRange.layerCount = 1;
+  viewInfo.components.r = VK_COMPONENT_SWIZZLE_IDENTITY;
+  viewInfo.components.g = VK_COMPONENT_SWIZZLE_IDENTITY;
+  viewInfo.components.b = VK_COMPONENT_SWIZZLE_IDENTITY;
+  viewInfo.components.a = VK_COMPONENT_SWIZZLE_IDENTITY;
+
+  if (vkCreateImageView(ctx.device, &viewInfo, nullptr, &textureImageView) !=
+      VK_SUCCESS)
+    throw std::runtime_error("failed to create texture image view!");
+}
+
+void ImageView::destroy() {
+  vkDestroyImageView(ctx.device, textureImageView, nullptr);
+  isDestroy = true;
+	textureImageView = VK_NULL_HANDLE;
+}
+
+ImageView::~ImageView() {
+  if (!isDestroy)
+    destroy();
+}
+
 void ImageViews::createImageViews(const std::vector<VkImage> &swapChainImages,
                                   const VkFormat swapChainImageFormat) {
-  swapChainImageViews.resize(swapChainImages.size());
+  swapChainImageViews.reserve(swapChainImages.size());
 
   for (uint32_t i = 0; i < swapChainImages.size(); i++) {
-    VkImageViewCreateInfo createInfo{};
-    createInfo.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
-    createInfo.image = swapChainImages[i];
-    createInfo.viewType = VK_IMAGE_VIEW_TYPE_2D;
-    createInfo.format = swapChainImageFormat;
-    createInfo.components.r = VK_COMPONENT_SWIZZLE_IDENTITY;
-    createInfo.components.g = VK_COMPONENT_SWIZZLE_IDENTITY;
-    createInfo.components.b = VK_COMPONENT_SWIZZLE_IDENTITY;
-    createInfo.components.a = VK_COMPONENT_SWIZZLE_IDENTITY;
-    createInfo.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-    createInfo.subresourceRange.baseArrayLayer = 0;
-    createInfo.subresourceRange.baseMipLevel = 0;
-    createInfo.subresourceRange.levelCount = 1;
-    createInfo.subresourceRange.layerCount = 1;
-    if (vkCreateImageView(ctx.device, &createInfo, nullptr,
-                          &swapChainImageViews[i]) != VK_SUCCESS)
-      throw std::runtime_error("failed to create image views!");
+    swapChainImageViews.emplace_back(ctx);
+    swapChainImageViews[i].create(swapChainImages[i], swapChainImageFormat);
   }
 }
 
@@ -36,11 +56,9 @@ ImageViews::ImageViews(vk_context &ctx,
 }
 
 void ImageViews::cleanup() {
-  for (auto imageView : swapChainImageViews) {
-    vkDestroyImageView(ctx.device, imageView, nullptr);
+  for (uint32_t i = 0; i < swapChainImageViews.size(); i++) {
+    swapChainImageViews[i].destroy();
   }
 }
 
-ImageViews::~ImageViews() {
-	cleanup();
-}
+ImageViews::~ImageViews() { cleanup(); }
