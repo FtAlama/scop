@@ -7,6 +7,7 @@
 #include <glm/glm.hpp>
 #include <vector>
 #include <vulkan/vulkan_core.h>
+#include "buffers/0_creationBuffers.hpp"
 
 class DescriptorSetLayout {
 public:
@@ -33,7 +34,7 @@ private:
 class DescriptorSets {
 public:
   DescriptorSets(vk_context &, VkDescriptorSetLayout const, uint32_t const,
-                 VkDescriptorPool const, std::vector<VkBuffer> const &);
+                 VkDescriptorPool const, std::vector<Buffer> &);
   ~DescriptorSets();
   const std::vector<VkDescriptorSet> &get() const { return descriptorSets; }
 

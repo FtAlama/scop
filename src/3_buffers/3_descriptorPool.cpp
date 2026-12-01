@@ -55,7 +55,7 @@ DescriptorSets::DescriptorSets(vk_context &ctx,
                                VkDescriptorSetLayout const descriptorSetLayout,
                                uint32_t const frames_size,
                                VkDescriptorPool const descriptorPool,
-                               std::vector<VkBuffer> const &uniformBuffers)
+                               std::vector<Buffer> &uniformBuffers)
     : ctx(ctx) {
   std::vector<VkDescriptorSetLayout> layouts(frames_size, descriptorSetLayout);
   VkDescriptorSetAllocateInfo allocInfo{};
@@ -71,7 +71,7 @@ DescriptorSets::DescriptorSets(vk_context &ctx,
 
   for (uint32_t i = 0; i < frames_size; i++) {
     VkDescriptorBufferInfo bufferInfo{};
-    bufferInfo.buffer = uniformBuffers[i];
+    bufferInfo.buffer = uniformBuffers[i].get();
     bufferInfo.offset = 0;
     bufferInfo.range = sizeof(UniformBufferObject);
 

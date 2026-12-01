@@ -32,7 +32,10 @@ void TriangleApplication::initVulkan() {
                          uniformBuffers->get());
   commandBuffer.emplace(ctx, commandPool->get());
   syncObjects.emplace(ctx, swapchain->images().size());
-	//TextureImage tex(ctx, "textures/vulcain.jpg");
+  textureImage.emplace(ctx, "textures/vulcain.jpg", VK_FORMAT_R8G8B8A8_SRGB,
+               VK_IMAGE_TILING_OPTIMAL,
+               VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT,
+               VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
 }
 
 void TriangleApplication::mainLoop() {
@@ -59,7 +62,7 @@ void TriangleApplication::drawFrame() {
   if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR)
     throw std::runtime_error("failed to acquire swap chain image!");
 
-	uniformBuffers->updateUniformBuffer(current_frame, swapchain->extent());
+  uniformBuffers->updateUniformBuffer(current_frame, swapchain->extent());
 
   vkResetFences(ctx.device, 1, &frames.inFlightFence);
 

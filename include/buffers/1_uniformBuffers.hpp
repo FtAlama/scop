@@ -20,12 +20,7 @@ public:
   UniformBuffers(vk_context &, uint32_t);
   ~UniformBuffers();
   void updateUniformBuffer(uint32_t, VkExtent2D const);
-  std::vector<VkBuffer> &get() {
-    for (uint32_t i = 0; i < uniformBuffers.size(); i++) {
-      sendBuffer.push_back(uniformBuffers[i].get());
-    }
-    return sendBuffer;
-  }
+  std::vector<Buffer> &get() { return uniformBuffers; }
 
 private:
   vk_context &ctx;
@@ -34,7 +29,6 @@ private:
 
   std::vector<BufferMemory> uniformBuffersMemory;
   std::vector<Buffer> uniformBuffers;
-  std::vector<VkBuffer> sendBuffer;
   std::vector<void *> uniformBuffersMapped;
   uint32_t frames_size;
 };

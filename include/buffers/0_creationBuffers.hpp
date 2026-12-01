@@ -35,10 +35,10 @@ private:
 class BufferMemory {
 public:
   BufferMemory(vk_context &);
-  BufferMemory(BufferMemory &&o) noexcept
-      : ctx(o.ctx), bufferMemory(o.bufferMemory), isDestroy(o.isDestroy) {
-    o.bufferMemory = VK_NULL_HANDLE;
-    o.isDestroy = true;
+  BufferMemory(BufferMemory &&copy) noexcept
+      : ctx(copy.ctx), bufferMemory(copy.bufferMemory), isDestroy(copy.isDestroy) {
+    copy.bufferMemory = VK_NULL_HANDLE;
+    copy.isDestroy = true;
   }
   ~BufferMemory();
   VkDeviceMemory &get() { return bufferMemory; }

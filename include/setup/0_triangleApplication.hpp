@@ -2,6 +2,7 @@
 
 #define TRIANGLE_APPLICATION_HPP
 
+#include "0_textureImage.hpp"
 #include "1_validationLayers.hpp"
 #include "2_windowSurface.hpp"
 #include "3_physicalDevice.hpp"
@@ -93,6 +94,7 @@ private:
   std::optional<DescriptorSets> descriptorSets;
   std::optional<ImageViews> imageView;
   std::optional<Framebuffers> framebuffers;
+	std::optional<TextureImage> textureImage;
 
   void initVulkan();
   void mainLoop();

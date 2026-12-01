@@ -9,25 +9,27 @@
 
 class Image {
 public:
-  Image(vk_context &, textCoord const &, VkFormat const, VkImageTiling const,
-        VkImageUsageFlags const);
+  Image(vk_context &);
   ~Image();
   const VkImage &get() const { return image; }
+	void create(textCoord const &, VkFormat const, VkImageTiling const, VkImageUsageFlags const);
 
 private:
   vk_context &ctx;
-  VkImage image;
+  VkImage image = VK_NULL_HANDLE;
+  VkImageCreateInfo imageInfo{};
 };
 
 class ImageDeviceMemory {
 public:
-  ImageDeviceMemory(vk_context &, VkImage const &, VkMemoryPropertyFlags const);
+  ImageDeviceMemory(vk_context &);
   ~ImageDeviceMemory();
   const VkDeviceMemory &get() const { return textureImageMemory; }
+	void create(VkImage const &, VkMemoryPropertyFlags const);
 
 private:
   vk_context &ctx;
-  VkDeviceMemory textureImageMemory;
+  VkDeviceMemory textureImageMemory = VK_NULL_HANDLE;
 };
 
 class TextureImage {
@@ -40,9 +42,9 @@ public:
 
 private:
   vk_context &ctx;
-  StagingBuffer stagingTexture;
-  Image textureImage;
   ImageDeviceMemory textureImageMemory;
+  Image textureImage;
+  StagingBuffer stagingTexture;
 };
 
 #endif
