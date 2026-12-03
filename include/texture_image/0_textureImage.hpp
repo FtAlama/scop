@@ -1,18 +1,18 @@
 #ifndef TEXTUREIMAGE_HPP
-
 #define TEXTUREIMAGE_HPP
 
+#include "buffers/0_creationBuffers.hpp"
 #include "vk_context.hpp"
 #include <string>
 #include <vulkan/vulkan_core.h>
-#include "buffers/0_creationBuffers.hpp"
 
 class Image {
 public:
   Image(vk_context &);
   ~Image();
   const VkImage &get() const { return image; }
-	void create(textCoord const &, VkFormat const, VkImageTiling const, VkImageUsageFlags const);
+  void create(textCoord const &, VkFormat const, VkImageTiling const,
+              VkImageUsageFlags const);
 
 private:
   vk_context &ctx;
@@ -25,7 +25,7 @@ public:
   ImageDeviceMemory(vk_context &);
   ~ImageDeviceMemory();
   const VkDeviceMemory &get() const { return textureImageMemory; }
-	void create(VkImage const &, VkMemoryPropertyFlags const);
+  void create(VkImage const &, VkMemoryPropertyFlags const);
 
 private:
   vk_context &ctx;

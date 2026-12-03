@@ -21,6 +21,7 @@
 #include "frames/1_commandPool.hpp"
 #include "pipeline/0_renderPass.hpp"
 #include "pipeline/1_graphicsPipeline.hpp"
+#include "texture_image/2_textureImageView.hpp"
 #include <GLFW/glfw3.h>
 #include <optional>
 
@@ -87,14 +88,16 @@ private:
   std::optional<RenderPass> renderPass;
   std::optional<GraphicsPipeline> graphicsPipeline;
   std::optional<MeshBuffer> meshBuffer;
-  std::optional<SwapChain> swapchain;
   std::optional<DescriptorSetLayout> descriptorSetLayout;
   std::optional<DescriptorPool> descriptorPool;
   std::optional<UniformBuffers> uniformBuffers;
   std::optional<DescriptorSets> descriptorSets;
+  std::optional<TextureImage> textureImage;
   std::optional<ImageViews> imageView;
+	std::optional<TextureImageView> textureImageView;
+  std::optional<TextureSampler> textureSampler;
+  std::optional<SwapChain> swapchain;
   std::optional<Framebuffers> framebuffers;
-	std::optional<TextureImage> textureImage;
 
   void initVulkan();
   void mainLoop();

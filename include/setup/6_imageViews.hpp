@@ -9,6 +9,9 @@
 class ImageView {
 public:
   ImageView(vk_context &);
+	ImageView(const ImageView &) = delete;
+	ImageView& operator=(const ImageView &) = delete;
+	ImageView(ImageView &&) noexcept;
   void create(const VkImage, const VkFormat);
   const VkImageView &get() const { return textureImageView; }
 	void destroy();

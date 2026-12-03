@@ -5,8 +5,11 @@
 
 ImageView::ImageView(vk_context &ctx) : ctx(ctx) {}
 
+ImageView::ImageView(ImageView &&move) noexcept
+    : ctx(move.ctx), textureImageView(move.textureImageView) {}
+
 void ImageView::create(const VkImage image, const VkFormat format) {
-	isDestroy = false;
+  isDestroy = false;
   VkImageViewCreateInfo viewInfo{};
   viewInfo.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
   viewInfo.image = image;
@@ -30,7 +33,7 @@ void ImageView::create(const VkImage image, const VkFormat format) {
 void ImageView::destroy() {
   vkDestroyImageView(ctx.device, textureImageView, nullptr);
   isDestroy = true;
-	textureImageView = VK_NULL_HANDLE;
+  textureImageView = VK_NULL_HANDLE;
 }
 
 ImageView::~ImageView() {

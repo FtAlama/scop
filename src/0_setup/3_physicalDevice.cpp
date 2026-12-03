@@ -58,9 +58,10 @@ int PhysicalDevice::rateDeviceSuitable(const VkPhysicalDevice &device,
   if (deviceProperties.deviceType == VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU)
     score += 1000;
   score += deviceProperties.limits.maxImageDimension2D;
-  if (!indices.isComplete()) {
+  VkPhysicalDeviceFeatures supportFeatures;
+  vkGetPhysicalDeviceFeatures(device, &supportFeatures);
+  if (!indices.isComplete() || !supportFeatures.samplerAnisotropy)
     return (0);
-  }
   return (score);
 }
 
