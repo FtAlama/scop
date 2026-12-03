@@ -1,4 +1,5 @@
 #ifndef TEXTUREIMAGE_HPP
+
 #define TEXTUREIMAGE_HPP
 
 #include "buffers/0_creationBuffers.hpp"

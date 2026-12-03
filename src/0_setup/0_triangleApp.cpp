@@ -27,9 +27,6 @@ void TriangleApplication::initVulkan() {
   meshBuffer.emplace(ctx);
   uniformBuffers.emplace(ctx, swapchain->images().size());
   descriptorPool.emplace(ctx, swapchain->images().size());
-  descriptorSets.emplace(ctx, descriptorSetLayout->get(),
-                         swapchain->images().size(), descriptorPool->get(),
-                         uniformBuffers->get());
   commandBuffer.emplace(ctx, commandPool->get());
   syncObjects.emplace(ctx, swapchain->images().size());
   textureImage.emplace(ctx, "textures/vulcain.jpg", VK_FORMAT_R8G8B8A8_SRGB,
@@ -38,7 +35,11 @@ void TriangleApplication::initVulkan() {
                            VK_IMAGE_USAGE_SAMPLED_BIT,
                        VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
   textureImageView.emplace(ctx, textureImage->get(), VK_FORMAT_R8G8B8A8_SRGB);
-	textureSampler.emplace(ctx);
+  textureSampler.emplace(ctx);
+  descriptorSets.emplace(ctx, descriptorSetLayout->get(),
+                         swapchain->images().size(), descriptorPool->get(),
+                         uniformBuffers->get(), textureImageView->get(),
+                         textureSampler->get());
 }
 
 void TriangleApplication::mainLoop() {

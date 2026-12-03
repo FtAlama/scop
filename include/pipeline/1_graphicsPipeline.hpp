@@ -35,7 +35,7 @@ private:
   VkPipeline graphicsPipeline = VK_NULL_HANDLE;
   VkPipelineLayout pipelineLayout = VK_NULL_HANDLE;
   VkVertexInputBindingDescription bindingDescription{};
-  std::array<VkVertexInputAttributeDescription, 2> attributeDescriptions;
+  std::array<VkVertexInputAttributeDescription, 3> attributeDescriptions;
   void vertexInput();
   void inputAsm();
   void viewportState();

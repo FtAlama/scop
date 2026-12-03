@@ -9,6 +9,7 @@
 class TextureImageView {
 public:
 	TextureImageView(vk_context &, VkImage, VkFormat);
+	ImageView &get() { return imageView; }
 	~TextureImageView();
 
 private:
