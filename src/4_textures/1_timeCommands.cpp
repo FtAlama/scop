@@ -1,4 +1,5 @@
 #include "texture_image/1_timeCommands.hpp"
+#include "3_depthResources.hpp"
 #include "vk_context.hpp"
 #include <stdexcept>
 #include <vulkan/vulkan_core.h>
@@ -40,8 +41,9 @@ void TimeCommands::endSingleTimeCommands(vk_context &ctx,
 
 TimeCommands::~TimeCommands() {}
 
-void transitionImageLayout(VkImage image, VkFormat format, VkImageLayout oldLayout,
-                      VkImageLayout newLayout, vk_context &ctx) {
+void transitionImageLayout(VkImage image, VkFormat format,
+                           VkImageLayout oldLayout, VkImageLayout newLayout,
+                           vk_context &ctx) {
   VkCommandBuffer commandBuffer = TimeCommands::beginSingleTimeCommands(ctx);
 
   VkImageMemoryBarrier barrier{};
@@ -51,7 +53,6 @@ void transitionImageLayout(VkImage image, VkFormat format, VkImageLayout oldLayo
   barrier.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
   barrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
   barrier.image = image;
-  barrier.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
   barrier.subresourceRange.baseMipLevel = 0;
   barrier.subresourceRange.levelCount = 1;
   barrier.subresourceRange.baseArrayLayer = 0;
@@ -59,6 +60,13 @@ void transitionImageLayout(VkImage image, VkFormat format, VkImageLayout oldLayo
 
   VkPipelineStageFlags sourceStage;
   VkPipelineStageFlags destinationStage;
+
+  if (newLayout == VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL) {
+    barrier.subresourceRange.aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT;
+    if (hasStencilComponent(format))
+      barrier.subresourceRange.aspectMask |= VK_IMAGE_ASPECT_STENCIL_BIT;
+  } else
+    barrier.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
 
   if (oldLayout == VK_IMAGE_LAYOUT_UNDEFINED &&
       newLayout == VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL) {
@@ -74,12 +82,19 @@ void transitionImageLayout(VkImage image, VkFormat format, VkImageLayout oldLayo
 
     sourceStage = VK_PIPELINE_STAGE_TRANSFER_BIT;
     destinationStage = VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT;
+  } else if (oldLayout == VK_IMAGE_LAYOUT_UNDEFINED &&
+             newLayout == VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL) {
+    barrier.srcAccessMask = 0;
+    barrier.dstAccessMask = VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT |
+                            VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+
+    sourceStage = VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT;
+    destinationStage = VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT;
   } else
     throw std::runtime_error("unsupported layout transiton!");
 
   vkCmdPipelineBarrier(commandBuffer, sourceStage, destinationStage, 0, 0,
                        nullptr, 0, nullptr, 1, &barrier);
-	(void) format;
   TimeCommands::endSingleTimeCommands(ctx, commandBuffer);
 }
 

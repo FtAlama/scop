@@ -10,9 +10,9 @@
 class Framebuffers {
 public:
   Framebuffers(vk_context &, const std::vector<ImageView> &,
-               const VkRenderPass, const VkExtent2D);
+               const VkRenderPass, const VkExtent2D, const ImageView &);
   void createFramebuffers(const std::vector<ImageView> &, const VkRenderPass,
-                          const VkExtent2D);
+                          const VkExtent2D, const ImageView &);
   const std::vector<VkFramebuffer> &get() const {
     return swapchainFramebuffers;
   }

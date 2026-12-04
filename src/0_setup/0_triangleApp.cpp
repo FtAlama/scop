@@ -21,14 +21,12 @@ void TriangleApplication::initVulkan() {
   renderPass.emplace(ctx, swapchain->imageFormat());
   descriptorSetLayout.emplace(ctx);
   graphicsPipeline.emplace(ctx, renderPass->get(), descriptorSetLayout->get());
-  framebuffers.emplace(ctx, imageView->get(), renderPass->get(),
-                       swapchain->extent());
   commandPool.emplace(ctx);
-  meshBuffer.emplace(ctx);
-  uniformBuffers.emplace(ctx, swapchain->images().size());
-  descriptorPool.emplace(ctx, swapchain->images().size());
-  commandBuffer.emplace(ctx, commandPool->get());
-  syncObjects.emplace(ctx, swapchain->images().size());
+
+  depthResources.emplace(ctx, swapchain->extent().width,
+                         swapchain->extent().height);
+  framebuffers.emplace(ctx, imageView->get(), renderPass->get(),
+                       swapchain->extent(), depthResources->getImageView());
   textureImage.emplace(ctx, "textures/vulcain.jpg", VK_FORMAT_R8G8B8A8_SRGB,
                        VK_IMAGE_TILING_OPTIMAL,
                        VK_IMAGE_USAGE_TRANSFER_DST_BIT |
@@ -36,10 +34,17 @@ void TriangleApplication::initVulkan() {
                        VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
   textureImageView.emplace(ctx, textureImage->get(), VK_FORMAT_R8G8B8A8_SRGB);
   textureSampler.emplace(ctx);
+
+  meshBuffer.emplace(ctx);
+  uniformBuffers.emplace(ctx, swapchain->images().size());
+  descriptorPool.emplace(ctx, swapchain->images().size());
   descriptorSets.emplace(ctx, descriptorSetLayout->get(),
                          swapchain->images().size(), descriptorPool->get(),
                          uniformBuffers->get(), textureImageView->get(),
                          textureSampler->get());
+
+  commandBuffer.emplace(ctx, commandPool->get());
+  syncObjects.emplace(ctx, swapchain->images().size());
 }
 
 void TriangleApplication::mainLoop() {
@@ -137,8 +142,10 @@ void TriangleApplication::recreateSwapChain() {
   swapchain->createSwapChain(window->get());
   syncObjects->recreateRenderFinished();
   imageView->createImageViews(swapchain->images(), swapchain->imageFormat());
+	depthResources->create(swapchain->extent().width, swapchain->extent().height);
   framebuffers->createFramebuffers(imageView->get(), renderPass->get(),
-                                   swapchain->extent());
+                                   swapchain->extent(),
+                                   depthResources->getImageView());
   framebufferResized = false;
 }
 

@@ -6,20 +6,7 @@
 #include "vk_context.hpp"
 #include <string>
 #include <vulkan/vulkan_core.h>
-
-class Image {
-public:
-  Image(vk_context &);
-  ~Image();
-  const VkImage &get() const { return image; }
-  void create(textCoord const &, VkFormat const, VkImageTiling const,
-              VkImageUsageFlags const);
-
-private:
-  vk_context &ctx;
-  VkImage image = VK_NULL_HANDLE;
-  VkImageCreateInfo imageInfo{};
-};
+#include "setup/6_imageViews.hpp"
 
 class ImageDeviceMemory {
 public:

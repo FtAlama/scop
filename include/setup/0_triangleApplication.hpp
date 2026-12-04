@@ -5,6 +5,7 @@
 #include "0_textureImage.hpp"
 #include "1_validationLayers.hpp"
 #include "2_windowSurface.hpp"
+#include "3_depthResources.hpp"
 #include "3_physicalDevice.hpp"
 #include "4_logicalDevice.hpp"
 #include "6_imageViews.hpp"
@@ -25,8 +26,8 @@
 #include <GLFW/glfw3.h>
 #include <optional>
 
-const uint32_t WIDTH = 800;
-const uint32_t HEIGHT = 600;
+const uint32_t WIDTH = 1080;
+const uint32_t HEIGHT = 920;
 
 class Instance {
 public:
@@ -94,6 +95,7 @@ private:
   std::optional<DescriptorSets> descriptorSets;
   std::optional<TextureImage> textureImage;
   std::optional<ImageViews> imageView;
+	std::optional<DepthResources> depthResources;
 	std::optional<TextureImageView> textureImageView;
   std::optional<TextureSampler> textureSampler;
   std::optional<SwapChain> swapchain;

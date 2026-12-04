@@ -1,4 +1,5 @@
 #include "setup/4_logicalDevice.hpp"
+#include "1_validationLayers.hpp"
 #include "queueFamilies.hpp"
 #include "setup/3_physicalDevice.hpp"
 #include <cstdint>
@@ -35,7 +36,13 @@ LogicalDevice::LogicalDevice(vk_context &ctx) : ctx(ctx) {
   createInfo.enabledExtensionCount =
       static_cast<uint32_t>(deviceExtensions.size());
   createInfo.ppEnabledExtensionNames = deviceExtensions.data();
-  createInfo.enabledLayerCount = 0;
+
+  if (enableValidationLayers) {
+    createInfo.enabledLayerCount =
+        static_cast<uint32_t>(validationLayers.size());
+    createInfo.ppEnabledLayerNames = validationLayers.data();
+  } else
+    createInfo.enabledLayerCount = 0;
 
   if (vkCreateDevice(ctx.physicalDevice, &createInfo, nullptr, &ctx.device) !=
       VK_SUCCESS) {

@@ -6,7 +6,7 @@
 TextureImageView::TextureImageView(vk_context &ctx, VkImage image,
                                    VkFormat format)
     : ctx(ctx), imageView(ctx) {
-  imageView.create(image, format);
+  imageView.create(image, format, VK_IMAGE_ASPECT_COLOR_BIT);
 }
 
 TextureImageView::~TextureImageView() {}

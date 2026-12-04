@@ -29,6 +29,7 @@ add_executable(scop
 	src/4_textures/0_textureImage.cpp
 	src/4_textures/1_timeCommands.cpp
 	src/4_textures/2_textureImageView.cpp
+	src/4_textures/3_depthResources.cpp
 )
 
 target_include_directories(scop SYSTEM PRIVATE $ENV{HOME}/glm-test)

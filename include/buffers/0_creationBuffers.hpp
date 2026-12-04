@@ -14,10 +14,10 @@ struct textCoord {
 class Buffer {
 public:
   Buffer(vk_context &);
-  Buffer(Buffer &&copy) noexcept
-      : ctx(copy.ctx), bufferInfo(copy.bufferInfo), isDestroy(copy.isDestroy) {
-    copy.buffer = VK_NULL_HANDLE;
-    copy.isDestroy = true;
+  Buffer(Buffer &&move) noexcept
+      : ctx(move.ctx), bufferInfo(move.bufferInfo), isDestroy(move.isDestroy) {
+    move.buffer = VK_NULL_HANDLE;
+    move.isDestroy = true;
   }
   ~Buffer();
 
@@ -35,20 +35,22 @@ private:
 class BufferMemory {
 public:
   BufferMemory(vk_context &);
-  BufferMemory(BufferMemory &&copy) noexcept
-      : ctx(copy.ctx), bufferMemory(copy.bufferMemory), isDestroy(copy.isDestroy) {
-    copy.bufferMemory = VK_NULL_HANDLE;
-    copy.isDestroy = true;
+  BufferMemory(BufferMemory &&move) noexcept
+      : ctx(move.ctx), bufferMemory(move.bufferMemory), isDestroy(move.isDestroy) {
+    move.bufferMemory = VK_NULL_HANDLE;
+    move.isDestroy = true;
   }
   ~BufferMemory();
   VkDeviceMemory &get() { return bufferMemory; }
   void deleteBufferMemory();
   void create(VkBuffer const &, VkMemoryPropertyFlags const);
+	void createImage(VkImage const &, VkMemoryPropertyFlags const);
 
 private:
   vk_context &ctx;
   VkDeviceMemory bufferMemory = VK_NULL_HANDLE;
   bool isDestroy = false;
+	bool isCreated = false;
 };
 
 uint32_t findMemoryType(uint32_t, const VkMemoryPropertyFlags, vk_context &ctx);

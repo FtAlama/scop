@@ -45,7 +45,7 @@ void StagingBuffer::createImage(std::string const path) {
   stbi_image_free(pixels);
 }
 
-inline void StagingBuffer::destroyStaging() {
+void StagingBuffer::destroyStaging() {
   stagingBufferMemory.deleteBufferMemory();
   stagingBuffer.deleteBuffer();
   isDestroy = true;
@@ -100,6 +100,10 @@ uint32_t findMemoryType(uint32_t typeFilter,
 
 void BufferMemory::create(VkBuffer const &buffer,
                           VkMemoryPropertyFlags const properties) {
+  isDestroy = false;
+  if (isCreated)
+    throw std::runtime_error("buffer Memory is already created!");
+  isCreated = true;
   VkMemoryRequirements memRequirements;
   vkGetBufferMemoryRequirements(ctx.device, buffer, &memRequirements);
 
@@ -118,6 +122,26 @@ void BufferMemory::deleteBufferMemory() {
   vkFreeMemory(ctx.device, bufferMemory, nullptr);
   bufferMemory = VK_NULL_HANDLE;
   isDestroy = true;
+}
+
+void BufferMemory::createImage(VkImage const &buffer,
+                               VkMemoryPropertyFlags const properties) {
+  if (isCreated)
+    throw std::runtime_error("buffer Memory is already created!");
+  isCreated = true;
+
+  VkMemoryRequirements memRequirements;
+  vkGetImageMemoryRequirements(ctx.device, buffer, &memRequirements);
+
+  VkMemoryAllocateInfo allocInfo{};
+  allocInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
+  allocInfo.allocationSize = memRequirements.size;
+  allocInfo.memoryTypeIndex =
+      findMemoryType(memRequirements.memoryTypeBits, properties, ctx);
+  if (vkAllocateMemory(ctx.device, &allocInfo, nullptr, &bufferMemory) !=
+      VK_SUCCESS)
+    throw std::runtime_error("failed to allocate vertex buffer memory!");
+  vkBindImageMemory(ctx.device, buffer, bufferMemory, 0);
 }
 
 BufferMemory::~BufferMemory() {

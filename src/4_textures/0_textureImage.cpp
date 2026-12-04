@@ -23,10 +23,12 @@ Image::Image(vk_context &ctx) : ctx(ctx) {
   imageInfo.flags = 0;
 }
 
-void Image::create(textCoord const &coord, VkFormat const format,
-                   VkImageTiling const tiling, VkImageUsageFlags const usage) {
-  imageInfo.extent.width = static_cast<uint32_t>(coord.width);
-  imageInfo.extent.height = static_cast<uint32_t>(coord.height);
+void Image::create(uint32_t const &width, uint32_t const &height,
+                   VkFormat const format, VkImageTiling const tiling,
+                   VkImageUsageFlags const usage) {
+  isDestroy = false;
+  imageInfo.extent.width = static_cast<uint32_t>(width);
+  imageInfo.extent.height = static_cast<uint32_t>(height);
 
   imageInfo.format = format;
   imageInfo.tiling = tiling;
@@ -37,7 +39,16 @@ void Image::create(textCoord const &coord, VkFormat const format,
     throw std::runtime_error("failed to create image!");
 }
 
-Image::~Image() { vkDestroyImage(ctx.device, image, nullptr); }
+void Image::destroy() {
+  vkDestroyImage(ctx.device, image, nullptr);
+  isDestroy = true;
+  image = VK_NULL_HANDLE;
+}
+
+Image::~Image() {
+  if (!isDestroy)
+    vkDestroyImage(ctx.device, image, nullptr);
+}
 
 ImageDeviceMemory::ImageDeviceMemory(vk_context &ctx) : ctx(ctx) {}
 
@@ -67,10 +78,11 @@ TextureImage::TextureImage(vk_context &ctx, std::string const path,
                            VkFormat const format, VkImageTiling const tiling,
                            VkImageUsageFlags const usage,
                            VkMemoryPropertyFlags const properties)
-    : ctx(ctx), textureImageMemory(ctx),
-      textureImage(ctx), stagingTexture(ctx) {
+    : ctx(ctx), textureImageMemory(ctx), textureImage(ctx),
+      stagingTexture(ctx) {
   stagingTexture.createImage(path);
-  textureImage.create(stagingTexture.get_coord(), format, tiling, usage);
+  textureImage.create(stagingTexture.get_coord().width,
+                      stagingTexture.get_coord().height, format, tiling, usage);
   textureImageMemory.create(textureImage.get(), properties);
 
   transitionImageLayout(textureImage.get(), format, VK_IMAGE_LAYOUT_UNDEFINED,
@@ -83,7 +95,7 @@ TextureImage::TextureImage(vk_context &ctx, std::string const path,
                         VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                         VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, ctx);
 
-	stagingTexture.destroyStaging();
+  stagingTexture.destroyStaging();
 }
 
 TextureImage::~TextureImage() {}
