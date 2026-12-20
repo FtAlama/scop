@@ -6,7 +6,6 @@
 #include "texture_image/2_textureImageView.hpp"
 #include "vk_context.hpp"
 #include <cstdint>
-#include <glm/glm.hpp>
 #include <vector>
 #include <vulkan/vulkan_core.h>
 

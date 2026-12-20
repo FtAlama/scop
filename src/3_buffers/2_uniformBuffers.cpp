@@ -1,8 +1,6 @@
 #include "buffers/1_uniformBuffers.hpp"
 #include "vk_context.hpp"
 #include <cstdint>
-#include <glm/ext/matrix_clip_space.hpp>
-#include <glm/ext/matrix_transform.hpp>
 #include <glm/trigonometric.hpp>
 #include <vulkan/vulkan_core.h>
 #define GLM_FORCE_RADIANS
