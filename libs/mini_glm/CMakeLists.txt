@@ -1,6 +1,6 @@
-cmake_minimum_required(VERSION 4.3.1)
+cmake_minimum_required(VERSION 3.22.1)
 
-set(APP_NAME mini_glm)
+set(APP_NAME m_glm)
 
 project(${APP_NAME} VERSION 1.0.0)
 
@@ -16,9 +16,12 @@ target_compile_options(${APP_NAME} PRIVATE
     -Wall
 		-Werror
     -Wextra
+	$<$<CONFIG:Debug>:-g3>
+  $<$<CONFIG:Debug>:-O0>
 )
 
 target_include_directories(${APP_NAME}
 	PRIVATE
 	include
+	include/vk_vector
 )
