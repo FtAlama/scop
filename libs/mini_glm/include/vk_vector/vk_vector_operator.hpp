@@ -7,8 +7,6 @@
 namespace mini_glm {
 
 template <int len, typename T> struct vec;
-template <int len, typename T> float length(const vec<len, T> &v);
-template <int len, typename T> vec<len, T> normalize(const vec<len, T> &v);
 
 template <int len, typename T>
 constexpr vec<len, T> operator+(const vec<len, T> &a, const vec<len, T> &b) {

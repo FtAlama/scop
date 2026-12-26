@@ -33,16 +33,17 @@ add_executable(scop
 )
 
 target_include_directories(scop SYSTEM PRIVATE $ENV{HOME}/glm-test)
+add_subdirectory(libs/mini_glm)
+#add_subdirectory(libs/huge_obj_loader)
 target_include_directories(scop PRIVATE include)
 target_include_directories(scop PRIVATE include/setup)
 target_include_directories(scop PRIVATE include/frames)
 target_include_directories(scop PRIVATE include/pipeline)
 target_include_directories(scop PRIVATE include/buffers)
 target_include_directories(scop PRIVATE include/texture_image)
-target_include_directories(scop PRIVATE include/huge_obj_loader)
 target_include_directories(scop PUBLIC external)
 target_include_directories(scop SYSTEM PRIVATE ${Vulkan_INCLUDE_DIR})
-target_link_libraries(scop PRIVATE Vulkan::Vulkan glfw)
+target_link_libraries(scop PRIVATE Vulkan::Vulkan glfw mini_glm)
 target_compile_options(scop PRIVATE -Wall -Wextra -Werror
 	$<$<CONFIG:Debug>:-g3>
   $<$<CONFIG:Debug>:-O0>
