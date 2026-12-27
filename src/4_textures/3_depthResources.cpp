@@ -17,7 +17,6 @@ void DepthResources::create(uint32_t const width, uint32_t height) {
   transitionImageLayout(depthImage.get(), depthFormat,
                         VK_IMAGE_LAYOUT_UNDEFINED,
                         VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL, ctx);
-
 }
 
 DepthResources::DepthResources(vk_context &ctx, uint32_t const width,
