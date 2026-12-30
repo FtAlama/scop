@@ -97,8 +97,12 @@ template <int len, typename T> struct vec {
   constexpr vec<len, T> Normalize() const {
     return (mini_glm::normalize(*this));
   };
-
 };
+
+template <typename T> using vec1T = vec<1, T>;
+template <typename T> using vec2T = vec<2, T>;
+template <typename T> using vec3T = vec<3, T>;
+template <typename T> using vec4T = vec<4, T>;
 
 using vec1 = vec<1, float>;
 using vec2 = vec<2, float>;

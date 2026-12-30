@@ -1,5 +1,5 @@
 #include "0_triangleApplication.hpp"
-#include "vk_vector.hpp"
+#include "mini_glm.hpp"
 
 int main(void) {
   mini_glm::vec2 vec2;
@@ -25,6 +25,14 @@ int main(void) {
   std::cout << "cross product: " << mini_glm::cross(v3bis, v3) << std::endl;
   std::cout << "cross product in the struct : " << v3.cross(v3bis) << std::endl;
   vec2 += 50;
+
+  mini_glm::mat4 m(2);
+  mini_glm::mat4 m2(0.8f);
+
+  std::cout << m << std::endl;
+  std::cout << "m[2][2] : " << m[2][2] << std::endl;
+	std::cout << m2 << std::endl;
+	std::cout << "m * m2 : " << m * m2 << std::endl;
 
   TriangleApplication app;
   try {

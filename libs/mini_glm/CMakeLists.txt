@@ -10,5 +10,6 @@ add_library(mini_glm INTERFACE)
 target_include_directories(mini_glm INTERFACE
 	${CMAKE_CURRENT_SOURCE_DIR}/include
   ${CMAKE_CURRENT_SOURCE_DIR}/include/vk_vector
+  ${CMAKE_CURRENT_SOURCE_DIR}/include/vk_matrice
 )
 
